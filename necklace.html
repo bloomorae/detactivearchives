@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 001 | The Missing Necklace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #171411;
+    --dark: #241d18;
+    --brown: #30251e;
+    --gold: #c2a77e;
+    --paper: #e8ddc8;
+    --muted: #a99a83;
+    --red: #9d4941;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    color: var(--paper);
+    font-family: 'Lato', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid rgba(194,167,126,.25);
+}
+
+.logo {
+    font-family: 'Special Elite', cursive;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    background:
+        linear-gradient(to bottom, rgba(23,20,17,.25), rgba(23,20,17,.95)),
+        url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.classified {
+    display: inline-block;
+    border: 1px solid var(--red);
+    color: #d68b80;
+    padding: 7px 18px;
+    font-family: 'Special Elite', cursive;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.case-number {
+    font-family: 'Special Elite', cursive;
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 88px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    color: #d1c2aa;
+    max-width: 600px;
+    margin: auto;
+    font-size: 15px;
+}
+
+.location {
+    margin-top: 28px;
+    color: var(--gold);
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 75px 9%;
+}
+
+.section-label {
+    color: var(--gold);
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px 0;
+}
+
+/* STORY */
+
+.story {
+    max-width: 900px;
+    margin: auto;
+}
+
+.story-text {
+    color: #c5b8a3;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.story-text p {
+    margin-bottom: 17px;
+}
+
+.highlight {
+    color: var(--gold);
+}
+
+/* EVIDENCE */
+
+.evidence-section {
+    background: #1d1915;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.evidence-card {
+    background: var(--dark);
+    border: 1px solid rgba(194,167,126,.18);
+    transition: .3s;
+}
+
+.evidence-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.evidence-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    filter: brightness(.75) sepia(.15);
+    transition: .3s;
+}
+
+.evidence-card:hover img {
+    filter: brightness(.95);
+}
+
+.evidence-info {
+    padding: 18px;
+}
+
+.evidence-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 500;
+    color: var(--gold);
+}
+
+.evidence-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* SUSPECTS */
+
+.suspect-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.suspect {
+    background: var(--dark);
+    padding: 25px 20px;
+    border: 1px solid rgba(194,167,126,.2);
+    transition: .3s;
+}
+
+.suspect:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.suspect-number {
+    font-family: 'Special Elite', cursive;
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.suspect h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 600;
+    margin: 10px 0 3px;
+}
+
+.suspect-role {
+    color: var(--gold);
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.suspect p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* RULES */
+
+.rules-section {
+    background: #1d1915;
+}
+
+.rules {
+    max-width: 750px;
+    margin-top: 25px;
+}
+
+.rule {
+    display: flex;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(194,167,126,.15);
+    color: #c5b8a3;
+    font-size: 14px;
+}
+
+.rule-number {
+    color: var(--gold);
+    font-family: 'Special Elite', cursive;
+}
+
+/* WARNING */
+
+.warning {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid var(--red);
+    background: rgba(157,73,65,.08);
+}
+
+.warning h2 {
+    font-family: 'Special Elite', cursive;
+    color: #d17c71;
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.warning p {
+    color: #c5b8a3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* START */
+
+.start-section {
+    text-align: center;
+    padding: 85px 20px 100px;
+}
+
+.start-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.start-section p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.start-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 38px;
+    font-family: 'Special Elite', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.start-button:hover {
+    background: var(--paper);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(194,167,126,.15);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(194,167,126,.2);
+    color: #817563;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .suspect-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+}
+
+@media(max-width: 450px) {
+    .suspect-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">THE DETECTIVE ARCHIVES</div>
+    <a href="index.html" class="back-link">← BACK TO ARCHIVE</a>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-content">
+
+        <div class="classified">CONFIDENTIAL CASE FILE</div>
+
+        <div class="case-number">CASE NO. 001</div>
+
+        <h1>THE MISSING<br>NECKLACE</h1>
+
+        <p>
+            Six guests. One vanished treasure.
+            A mansion full of secrets.
+            Somewhere among them is a liar.
+        </p>
+
+        <div class="location">
+            BLACKWOOD MANOR · NOVEMBER 14, 1924
+        </div>
+
+    </div>
+</div>
+
+<!-- BACKSTORY -->
+
+<section>
+    <div class="story">
+
+        <div class="section-label">01 — THE CASE</div>
+
+        <h2 class="section-title">A Night to Remember</h2>
+
+        <div class="divider"></div>
+
+        <div class="story-text">
+
+            <p>
+                It was a cold November evening when six guests
+                arrived at the grand Blackwood Manor for an
+                exclusive dinner hosted by the wealthy
+                Eleanor Blackwood.
+            </p>
+
+            <p>
+                The highlight of the evening was Eleanor's
+                priceless diamond necklace, displayed inside
+                a locked glass cabinet in the mansion's
+                private gallery.
+            </p>
+
+            <p>
+                At exactly <span class="highlight">10:30 PM</span>,
+                the necklace was discovered missing.
+                The cabinet was locked. The windows were closed.
+                And nobody admitted seeing anything unusual.
+            </p>
+
+            <p>
+                Six guests had access to the gallery.
+                Each has a story. Each has a secret.
+                And each has a reason to hide the truth.
+            </p>
+
+            <p class="highlight">
+                Your task is to discover what really happened
+                before the truth disappears forever.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- EVIDENCE -->
+
+<section class="evidence-section">
+
+    <div class="section-label">02 — INITIAL EVIDENCE</div>
+
+    <h2 class="section-title">Inside Blackwood Manor</h2>
+
+    <p class="story-text">
+        A few photographs recovered from the night of the incident.
+        Study the surroundings carefully.
+    </p>
+
+    <div class="evidence-grid">
+
+        <div class="evidence-card">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=80" alt="Grand old mansion">
+            <div class="evidence-info">
+                <h3>The Blackwood Estate</h3>
+                <p>The location of the mysterious dinner.</p>
+            </div>
+        </div>
+
+        <div class="evidence-card">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Vintage mansion interior">
+            <div class="evidence-info">
+                <h3>The Private Gallery</h3>
+                <p>Where the necklace was last seen.</p>
+            </div>
+        </div>
+
+        <div class="evidence-card">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80" alt="Old handwritten documents">
+            <div class="evidence-info">
+                <h3>An Unusual Document</h3>
+                <p>A document discovered after the incident.</p>
+            </div>
+        </div>
+
+        <div class="evidence-card">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Portrait photograph">
+            <div class="evidence-info">
+                <h3>The Evening Guests</h3>
+                <p>Six people. Six different stories.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SUSPECTS -->
+
+<section>
+
+    <div class="section-label">03 — PERSONS OF INTEREST</div>
+
+    <h2 class="section-title">Meet the Suspects</h2>
+
+    <p class="story-text">
+        Everyone has a connection to Eleanor Blackwood.
+        These are the six people who were present that evening.
+    </p>
+
+    <div class="suspect-grid">
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 01</div>
+            <h3>Isabella Rose</h3>
+            <div class="suspect-role">SOCIALITE · 24</div>
+            <p>
+                Once Eleanor's closest friend.
+                Recently facing financial difficulties
+                she has kept hidden from everyone.
+            </p>
+        </div>
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 02</div>
+            <h3>Charlotte Hayes</h3>
+            <div class="suspect-role">JOURNALIST · 26</div>
+            <p>
+                A journalist who asks too many questions.
+                She may know more about the Blackwood
+                family than she admits.
+            </p>
+        </div>
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 03</div>
+            <h3>Evelyn Clarke</h3>
+            <div class="suspect-role">FAMILY FRIEND · 23</div>
+            <p>
+                Grew up visiting the manor.
+                She knows its rooms and corridors
+                unusually well.
+            </p>
+        </div>
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 04</div>
+            <h3>Theodore Blackwood</h3>
+            <div class="suspect-role">FAMILY HEIR · 28</div>
+            <p>
+                Eleanor's nephew.
+                A recent disagreement about inheritance
+                has damaged their relationship.
+            </p>
+        </div>
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 05</div>
+            <h3>Oliver Bennett</h3>
+            <div class="suspect-role">BUSINESSMAN · 30</div>
+            <p>
+                Eleanor recently rejected his business proposal.
+                His own company is now struggling.
+            </p>
+        </div>
+
+        <div class="suspect">
+            <div class="suspect-number">SUSPECT 06</div>
+            <h3>Sebastian Reed</h3>
+            <div class="suspect-role">FAMILY LAWYER · 32</div>
+            <p>
+                Knows the family's private affairs
+                and has access to information
+                the other guests never see.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RULES -->
+
+<section class="rules-section">
+
+    <div class="section-label">04 — BEFORE YOU BEGIN</div>
+
+    <h2 class="section-title">Rules of Investigation</h2>
+
+    <div class="rules">
+
+        <div class="rule">
+            <span class="rule-number">01.</span>
+            <span>Examine every clue carefully. Small details may matter.</span>
+        </div>
+
+        <div class="rule">
+            <span class="rule-number">02.</span>
+            <span>Pay attention to the suspects' stories and timelines.</span>
+        </div>
+
+        <div class="rule">
+            <span class="rule-number">03.</span>
+            <span>Look for contradictions before making accusations.</span>
+        </div>
+
+        <div class="rule">
+            <span class="rule-number">04.</span>
+            <span>Keep track of important information as you investigate.</span>
+        </div>
+
+        <div class="rule">
+            <span class="rule-number">05.</span>
+            <span>Only make your final accusation when you have enough evidence.</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WARNING -->
+
+<section>
+
+    <div class="warning">
+
+        <h2>⚠ WARNING — CLASSIFIED INFORMATION</h2>
+
+        <p>
+            This case contains confidential information.
+            Not every photograph tells the whole story,
+            and not every suspect is telling the truth.
+            Some clues may lead you in the wrong direction.
+        </p>
+
+        <p>
+            <strong>Remember:</strong> Trust the evidence,
+            not appearances.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- START -->
+
+<div class="start-section">
+
+    <div class="section-label">YOUR INVESTIGATION BEGINS HERE</div>
+
+    <h2>Are You Ready, Detective?</h2>
+
+    <p>
+        The suspects are waiting. The truth is hidden.
+        It's time to open the case.
+    </p>
+
+    <a href="necklace-game.html" class="start-button">
+        START INVESTIGATION →
+    </a>
+
+</div>
+
+<footer>
+    THE DETECTIVE ARCHIVES · EST. 1924 · CASE NO. 001
+</footer>
+
+</body>
+</html>

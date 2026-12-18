@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview | Theodore Blackwood</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#191211;
+--panel:#30201f;
+--blue:#754442;
+--gold:#c2a77e;
+--paper:#e8ddc8;
+--muted:#b6a5a0;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(circle at top,#51302f,#191211 72%);
+color:var(--paper);
+font-family:Lato,sans-serif
+}
+header{
+padding:17px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+border-bottom:1px solid #79504a;
+background:#140d0de8
+}
+.logo{color:var(--gold);font:13px 'Special Elite',cursive;letter-spacing:2px}
+.back{color:var(--paper);text-decoration:none;font-size:12px}
+.back:hover{color:var(--gold)}
+.points{border:1px solid var(--gold);padding:9px 14px;color:var(--gold);font-size:12px;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:32px 22px}
+.profile{
+display:flex;
+align-items:center;
+gap:24px;
+padding-bottom:24px;
+border-bottom:1px solid #79504a
+}
+.profile img{
+width:125px;
+height:155px;
+object-fit:cover;
+object-position:center 25%;
+border:2px solid var(--gold)
+}
+.role{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font:600 42px 'Cormorant Garamond',serif;margin:7px 0}
+.description{color:#d0bdb6;font-size:14px;line-height:1.7;max-width:520px}
+.status{color:var(--muted);font:12px 'Special Elite',cursive;margin-top:12px}
+.chat{
+height:360px;
+overflow-y:auto;
+padding:25px 5px;
+display:flex;
+flex-direction:column;
+gap:16px;
+scroll-behavior:smooth
+}
+.message{
+max-width:78%;
+padding:14px 17px;
+line-height:1.7;
+font-size:14px;
+animation:appear .2s ease
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(7px)}
+to{opacity:1;transform:translateY(0)}
+}
+.theodore{
+align-self:flex-start;
+background:#3b2524;
+border-left:3px solid var(--blue)
+}
+.player{
+align-self:flex-end;
+background:#514039;
+border-right:3px solid var(--gold)
+}
+.system{
+align-self:center;
+background:#241716;
+border:1px solid #79504a;
+color:var(--gold);
+text-align:center;
+font-size:12px
+}
+.sender{
+display:block;
+color:var(--gold);
+font:11px 'Special Elite',cursive;
+letter-spacing:1px;
+margin-bottom:7px
+}
+.question-area{border-top:1px solid #79504a;padding-top:18px}
+.question-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:12px
+}
+.question-heading h2{font:500 25px 'Cormorant Garamond',serif;margin:0}
+.question-heading span{font-size:11px;color:var(--muted)}
+.category{
+color:var(--gold);
+font:11px 'Special Elite',cursive;
+letter-spacing:1px;
+margin:15px 0 8px
+}
+.question-list{
+display:flex;
+gap:12px;
+overflow-x:auto;
+padding:5px 2px 15px;
+scroll-behavior:smooth
+}
+.question-list::-webkit-scrollbar{height:6px}
+.question-list::-webkit-scrollbar-track{background:#241716}
+.question-list::-webkit-scrollbar-thumb{background:var(--gold)}
+.question{
+flex:0 0 225px;
+min-height:88px;
+padding:13px;
+text-align:left;
+border:1px solid #79504a;
+background:#30201f;
+color:var(--paper);
+font:13px/1.5 Lato,sans-serif;
+cursor:pointer;
+transition:.2s
+}
+.question:hover:not(:disabled){
+background:#563332;
+border-color:var(--gold);
+transform:translateY(-3px)
+}
+.question:disabled{opacity:.42;cursor:default}
+.question small{
+display:block;
+color:var(--gold);
+font:10px 'Special Elite',cursive;
+margin-bottom:7px
+}
+.reward{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:600px){
+header{flex-wrap:wrap}
+.logo{display:none}
+.profile{gap:14px;align-items:flex-start}
+.profile img{width:95px;height:125px}
+h1{font-size:31px}
+.chat{height:350px}
+.message{max-width:92%}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="necklace-game.html">← BACK TO INVESTIGATION</a>
+<div class="logo">THE DETECTIVE ARCHIVES</div>
+<div class="points">POINTS: <span id="points">0</span></div>
+</header>
+
+<main>
+<section class="profile">
+<img src="https://image.posta.com.tr/i/posta/75/750x0/6179443c45d2a0aac46c2026.jpg" alt="Theodore Blackwood">
+<div>
+<div class="role">Suspect No. 004 · Family Heir</div>
+<h1>Theodore Blackwood</h1>
+<p class="description">Composed · Calculating · Reserved<br>
+Eleanor's nephew and the expected family heir. He rarely loses his temper and chooses his words carefully.</p>
+<div class="status">● Currently being interviewed</div>
+</div>
+</section>
+
+<section class="chat" id="chat">
+<div class="message theodore">
+<span class="sender">THEODORE BLACKWOOD</span>
+I assume this concerns the necklace. I will answer reasonable questions, but I have no intention of discussing every private family matter.
+</div>
+</section>
+
+<section class="question-area">
+<div class="question-heading">
+<h2>Choose a question</h2>
+<span>Scroll sideways →</span>
+</div>
+<div id="questionGroups"></div>
+<div class="reward">+2 points for every new question · Repeated questions earn no extra points.</div>
+</section>
+</main>
+
+<script>
+const POINTS_KEY="necklaceInvestigationPoints";
+const QUESTIONS_KEY="necklaceAskedQuestions";
+
+const groups=[
+{
+name:"ABOUT THEODORE",
+questions:[
+["What was your relationship with Eleanor like?","She was my aunt. We had our disagreements, naturally, but I respected her. I don't see why every disagreement must be turned into a motive for theft."],
+["Is it true that you argued with Eleanor about the inheritance?","We had discussions regarding the future of the family company. They were private family matters. I would appreciate it if they remained that way."],
+["Were you anywhere near the private gallery at 10:30 PM?","No. I was in the drawing room for part of the evening. I don't recall the exact time, but I certainly wasn't stealing my aunt's jewellery."],
+["Why do you seem so calm about the theft?","Would you prefer that I start shouting? Losing one's composure doesn't bring a necklace back. I would rather think clearly."],
+["Is there anything you haven't told us about tonight?","Nothing concerning the theft. I have private affairs, as does everyone here. That doesn't make me responsible for what happened."]
+]
+},
+{
+name:"ABOUT ISABELLA",
+questions:[
+["What do you think of Isabella?","She and my aunt were once very close. Their friendship deteriorated after Isabella began experiencing financial difficulties."],
+["Did Eleanor ever tell you about Isabella asking for money?","Yes. My aunt mentioned that Isabella had requested financial assistance. Eleanor refused. She believed Isabella needed to solve her problems independently."],
+["Have you heard Isabella speaking badly about Eleanor?","On more than one occasion. She has never been particularly discreet about her disappointment."],
+["Do you believe Isabella had a reason to steal the necklace?","She needed money, certainly. Whether that would lead her to steal is a different question."],
+["Did you notice Isabella near the gallery?","I saw her earlier in the evening. I cannot tell you exactly when she left."]
+]
+},
+{
+name:"ABOUT CHARLOTTE",
+questions:[
+["What do you think of Charlotte?","An unusually curious woman. She seems to believe every private conversation is a potential newspaper article."],
+["Has Charlotte questioned you about the family company?","Several times. I gave her the information I considered appropriate. She seemed dissatisfied with that."],
+["Do you think Charlotte is investigating your family?","She is a journalist. I would be surprised if she weren't."],
+["Did you see Charlotte near the gallery?","I noticed her in the corridor with a notebook. I didn't ask what she was doing."],
+["Do you trust Charlotte?","I trust her to pursue a story. I wouldn't necessarily trust her to leave a private matter private."]
+]
+},
+{
+name:"ABOUT EVELYN",
+questions:[
+["How long have you known Evelyn?","Since childhood. She has visited this estate for years. My aunt was particularly fond of her."],
+["Why does Evelyn seem frightened?","I have noticed it too. She has been unusually quiet tonight. Perhaps something about the incident has upset her."],
+["Have you seen Evelyn near the gallery?","Earlier, yes. She knows the manor well, so I didn't think much of it."],
+["Has Evelyn ever had a disagreement with Eleanor?","Not one that I know of. They generally got along rather well."],
+["Do you think Evelyn is hiding something?","Possibly. But I would advise against confusing nervousness with guilt."]
+]
+},
+{
+name:"ABOUT OLIVER",
+questions:[
+["What is your opinion of Oliver?","An ambitious businessman. He approached my aunt with a proposal, which she ultimately rejected."],
+["Do you know why Eleanor rejected his proposal?","I wasn't involved in their discussions. My aunt was rather particular about her business decisions."],
+["Did Oliver seem angry with Eleanor?","He appeared disappointed. I wouldn't describe him as openly angry."],
+["Why does Oliver seem so uninterested in the investigation?","Perhaps he simply doesn't wish to involve himself. Not everyone enjoys being questioned."],
+["Could Oliver have stolen the necklace?","His business difficulties are well known. But I wouldn't accuse someone based on their financial circumstances."]
+]
+},
+{
+name:"ABOUT SEBASTIAN",
+questions:[
+["How long have you known Sebastian?","For many years. He's handled the family's legal affairs and has been involved in several important matters concerning the company."],
+["Why do you meet Sebastian privately?","He's our family lawyer. We discuss matters that are not appropriate for public conversation. I don't see why that is suspicious."],
+["Did you have a disagreement with Sebastian tonight?","No. We had a conversation earlier, but there was no disagreement."],
+["Do you trust Sebastian?","He's been useful to this family for years. I have no reason to question his professional loyalty."],
+["Is Sebastian aware of your plans for the family company?","Sebastian is aware of certain matters concerning the company's future. That is all I intend to say."]
+]
+}
+];
+
+const chat=document.getElementById("chat");
+const questionGroups=document.getElementById("questionGroups");
+const pointsDisplay=document.getElementById("points");
+
+function getAsked(){
+return JSON.parse(localStorage.getItem(QUESTIONS_KEY)||"[]");
+}
+function getPoints(){
+return Number(localStorage.getItem(POINTS_KEY))||0;
+}
+function updatePoints(){
+pointsDisplay.textContent=getPoints();
+}
+function addMessage(sender,text,type){
+const bubble=document.createElement("div");
+bubble.className="message "+type;
+const name=document.createElement("span");
+name.className="sender";
+name.textContent=sender;
+const content=document.createElement("div");
+content.textContent=text;
+bubble.append(name,content);
+chat.appendChild(bubble);
+chat.scrollTop=chat.scrollHeight;
+}
+function askQuestion(groupIndex,questionIndex,button){
+const item=groups[groupIndex].questions[questionIndex];
+const id="theodore-"+groupIndex+"-"+questionIndex;
+addMessage("YOU",item[0],"player");
+addMessage("THEODORE BLACKWOOD",item[1],"theodore");
+const asked=getAsked();
+if(!asked.includes(id)){
+asked.push(id);
+localStorage.setItem(QUESTIONS_KEY,JSON.stringify(asked));
+localStorage.setItem(POINTS_KEY,String(getPoints()+2));
+addMessage("INVESTIGATION SYSTEM","+2 Investigation Points earned!","system");
+}else{
+addMessage("INVESTIGATION SYSTEM","You already asked this question. No extra points.","system");
+}
+button.disabled=true;
+button.innerHTML="<small>ASKED ✓</small>"+item[0];
+updatePoints();
+}
+groups.forEach((group,groupIndex)=>{
+const heading=document.createElement("div");
+heading.className="category";
+heading.textContent=group.name;
+questionGroups.appendChild(heading);
+const list=document.createElement("div");
+list.className="question-list";
+group.questions.forEach((item,questionIndex)=>{
+const button=document.createElement("button");
+button.className="question";
+button.innerHTML="<small>QUESTION "+(questionIndex+1)+"</small>"+item[0];
+const id="theodore-"+groupIndex+"-"+questionIndex;
+if(getAsked().includes(id)){
+button.disabled=true;
+button.innerHTML="<small>ASKED ✓</small>"+item[0];
+}
+button.addEventListener("click",()=>askQuestion(groupIndex,questionIndex,button));
+list.appendChild(button);
+});
+questionGroups.appendChild(list);
+});
+updatePoints();
+</script>
+</body>
+</html>
+

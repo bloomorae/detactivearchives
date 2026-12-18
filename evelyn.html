@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview | Evelyn Clarke</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141a16;--panel:#222c25;--green:#435b48;--gold:#c2a77e;--paper:#e8ddc8;--muted:#a9b2a4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#344536,#141a16 72%);color:var(--paper);font-family:Lato,sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #596b55;background:#101610e8}
+.logo{color:var(--gold);font:13px 'Special Elite',cursive;letter-spacing:2px}
+.back{color:var(--paper);text-decoration:none;font-size:12px}
+.back:hover{color:var(--gold)}
+.points{border:1px solid var(--gold);padding:9px 14px;color:var(--gold);font-size:12px;white-space:nowrap}
+main{max-width:1100px;margin:auto;padding:32px 22px}
+.profile{display:flex;align-items:center;gap:24px;padding-bottom:24px;border-bottom:1px solid #596b55}
+.profile img{width:125px;height:155px;object-fit:cover;object-position:center 25%;border:2px solid var(--gold)}
+.role{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font:600 42px 'Cormorant Garamond',serif;margin:7px 0}
+.description{color:#c0c9ba;font-size:14px;line-height:1.7;max-width:520px}
+.status{color:var(--muted);font:12px 'Special Elite',cursive;margin-top:12px}
+.chat{height:360px;overflow-y:auto;padding:25px 5px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.message{max-width:78%;padding:14px 17px;line-height:1.7;font-size:14px;animation:appear .2s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.evelyn{align-self:flex-start;background:#29392e;border-left:3px solid var(--green)}
+.player{align-self:flex-end;background:#514b3d;border-right:3px solid var(--gold)}
+.system{align-self:center;background:#1b251d;border:1px solid #596b55;color:var(--gold);text-align:center;font-size:12px}
+.sender{display:block;color:var(--gold);font:11px 'Special Elite',cursive;letter-spacing:1px;margin-bottom:7px}
+.question-area{border-top:1px solid #596b55;padding-top:18px}
+.question-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.question-heading h2{font:500 25px 'Cormorant Garamond',serif;margin:0}
+.question-heading span{font-size:11px;color:var(--muted)}
+.category{color:var(--gold);font:11px 'Special Elite',cursive;letter-spacing:1px;margin:15px 0 8px}
+.question-list{display:flex;gap:12px;overflow-x:auto;padding:5px 2px 15px;scroll-behavior:smooth}
+.question-list::-webkit-scrollbar{height:6px}
+.question-list::-webkit-scrollbar-track{background:#1b251d}
+.question-list::-webkit-scrollbar-thumb{background:var(--gold)}
+.question{flex:0 0 225px;min-height:88px;padding:13px;text-align:left;border:1px solid #596b55;background:#222c25;color:var(--paper);font:13px/1.5 Lato,sans-serif;cursor:pointer;transition:.2s}
+.question:hover:not(:disabled){background:#344536;border-color:var(--gold);transform:translateY(-3px)}
+.question:disabled{opacity:.42;cursor:default}
+.question small{display:block;color:var(--gold);font:10px 'Special Elite',cursive;margin-bottom:7px}
+.reward{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:600px){header{flex-wrap:wrap}.logo{display:none}.profile{gap:14px;align-items:flex-start}.profile img{width:95px;height:125px}h1{font-size:31px}.chat{height:350px}.message{max-width:92%}}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="necklace-game.html">← BACK TO INVESTIGATION</a>
+<div class="logo">THE DETECTIVE ARCHIVES</div>
+<div class="points">POINTS: <span id="points">0</span></div>
+</header>
+
+<main>
+<section class="profile">
+<img src="https://m.media-amazon.com/images/M/MV5BZGYwODUxMzUtOWU0Yi00ODZjLTlkYWMtMzAwNGM5ZTg3NmY5XkEyXkFqcGc%40._V1_.jpg" alt="Evelyn Clarke">
+<div>
+<div class="role">Suspect No. 003 · Family Friend</div>
+<h1>Evelyn Clarke</h1>
+<p class="description">Nervous · Hesitant · Secretive<br>A longtime family friend who knows Blackwood Manor unusually well. She doesn't like being questioned and sometimes gives incomplete answers.</p>
+<div class="status">● Currently being interviewed</div>
+</div>
+</section>
+
+<section class="chat" id="chat">
+<div class="message evelyn">
+<span class="sender">EVELYN CLARKE</span>
+Oh... you're here to speak with me? I suppose that's alright. I just hope this won't take too long.
+</div>
+</section>
+
+<section class="question-area">
+<div class="question-heading">
+<h2>Choose a question</h2>
+<span>Scroll sideways →</span>
+</div>
+<div id="questionGroups"></div>
+<div class="reward">+2 points for every new question · Repeated questions earn no extra points.</div>
+</section>
+</main>
+
+<script>
+const POINTS_KEY="necklaceInvestigationPoints";
+const QUESTIONS_KEY="necklaceAskedQuestions";
+
+const groups=[
+{
+name:"ABOUT EVELYN",
+questions:[
+["How long have you known Eleanor?","Since I was a little girl. My family used to visit the manor quite often. Eleanor was always very kind to me. I suppose this house feels almost like a second home."],
+["Why do you seem so frightened tonight?","Frightened? I... I'm simply upset. Something valuable has disappeared, and everyone is looking at one another as though they're criminals. I don't like being here anymore."],
+["Did you enter the private gallery tonight?","Yes. Earlier in the evening. I wanted to look at the paintings. I didn't touch the cabinet, if that's what you're wondering."],
+["Did you hear anything unusual around 10:30 PM?","I heard voices from somewhere down the corridor. Two people, I think. But I couldn't make out their words. Please don't ask me who they were. I didn't see their faces."],
+["Are you hiding something from us?","There's something I haven't told everyone, but it has nothing to do with the necklace. I don't want to become part of another scandal."]
+]
+},
+{
+name:"ABOUT ISABELLA",
+questions:[
+["What do you think of Isabella?","She and Eleanor were once incredibly close. It's sad to see how badly things have changed between them."],
+["Did you know about Isabella's financial difficulties?","I heard something about them. She seemed distressed a few weeks ago. I don't think she wanted anyone to know."],
+["Has Isabella spoken badly about Eleanor?","Yes. I overheard her saying Eleanor had abandoned her when she needed help. She sounded genuinely hurt."],
+["Did you see Isabella near the gallery?","I believe I saw her coming out earlier. She didn't seem particularly surprised to see me."],
+["Do you think Isabella stole the necklace?","I don't know. She has reasons to be angry, but I don't believe anger automatically makes someone a thief."]
+]
+},
+{
+name:"ABOUT CHARLOTTE",
+questions:[
+["What do you think of Charlotte?","She's rather intimidating. She looks at people as though she's already discovered something about them."],
+["Has Charlotte questioned you about Eleanor?","Yes. She asked about my childhood visits and my relationship with Eleanor. I didn't understand why she wanted to know so much."],
+["Have you seen Charlotte near the gallery?","I saw her walking through the corridor. She had a notebook with her. I don't know what she was writing."],
+["Do you trust Charlotte?","I think she genuinely wants the truth. But I wouldn't want my private affairs printed in a newspaper."],
+["Could Charlotte have stolen the necklace?","I find that difficult to believe. She seemed more interested in watching everyone than in the necklace itself."]
+]
+},
+{
+name:"ABOUT THEODORE",
+questions:[
+["What is Theodore like?","He's always been rather serious. Even when we were younger, he rarely showed what he was thinking."],
+["Have you noticed tension between Theodore and Eleanor?","Yes. They have argued about the family company and inheritance. Eleanor wasn't pleased with some of his decisions."],
+["Have you seen Theodore speaking to Sebastian?","Quite often. Tonight, too. They were speaking privately near the study. Theodore looked very serious."],
+["Does Theodore seem worried about the missing necklace?","Not outwardly. He seems remarkably calm. I don't know how someone can remain so composed after something like this."],
+["Do you think Theodore is capable of stealing it?","I don't know what he's capable of. But I know he wants the family company, and that has caused enough arguments already."]
+]
+},
+{
+name:"ABOUT OLIVER",
+questions:[
+["What do you know about Oliver?","Only that he's a businessman who wanted Eleanor's support. I don't think they've ever been particularly close."],
+["Have you noticed Oliver behaving strangely?","He seems uninterested in everything happening around him. When everyone started discussing the necklace, he barely reacted."],
+["Did Oliver have an argument with Eleanor?","I didn't hear the entire conversation, but their discussion sounded unpleasant. Eleanor seemed rather firm about something."],
+["Have you spoken to Oliver tonight?","Only briefly. He asked whether I knew where the drawing room was, and then walked away."],
+["Do you suspect Oliver?","Perhaps. But I don't know him well enough to say. His lack of interest is unusual."]
+]
+},
+{
+name:"ABOUT SEBASTIAN",
+questions:[
+["How would you describe Sebastian?","Very formal. He's always been around the family, but I've never felt particularly comfortable speaking to him."],
+["Did you notice Sebastian's reaction to the theft?","He was furious. He kept demanding that someone explain how the necklace could disappear from a locked cabinet."],
+["Have you seen Sebastian and Theodore together?","Yes. They were speaking near the study earlier. I remember because Theodore looked rather tense, while Sebastian seemed completely calm."],
+["Do you think Sebastian knows something about the necklace?","I wouldn't know. He's the family lawyer. Surely he knows many things about the Blackwoods that the rest of us don't."],
+["Is there anything about Sebastian that makes you uncomfortable?","Sometimes he looks at people for a little too long before answering them. Perhaps I'm imagining it. I don't want to accuse anyone."]
+]
+}
+];
+
+const chat=document.getElementById("chat");
+const questionGroups=document.getElementById("questionGroups");
+const pointsDisplay=document.getElementById("points");
+
+function getAsked(){
+return JSON.parse(localStorage.getItem(QUESTIONS_KEY)||"[]");
+}
+function getPoints(){
+return Number(localStorage.getItem(POINTS_KEY))||0;
+}
+function updatePoints(){
+pointsDisplay.textContent=getPoints();
+}
+function addMessage(sender,text,type){
+const bubble=document.createElement("div");
+bubble.className="message "+type;
+const name=document.createElement("span");
+name.className="sender";
+name.textContent=sender;
+const content=document.createElement("div");
+content.textContent=text;
+bubble.append(name,content);
+chat.appendChild(bubble);
+chat.scrollTop=chat.scrollHeight;
+}
+function askQuestion(groupIndex,questionIndex,button){
+const item=groups[groupIndex].questions[questionIndex];
+const id="evelyn-"+groupIndex+"-"+questionIndex;
+addMessage("YOU",item[0],"player");
+addMessage("EVELYN CLARKE",item[1],"evelyn");
+const asked=getAsked();
+if(!asked.includes(id)){
+asked.push(id);
+localStorage.setItem(QUESTIONS_KEY,JSON.stringify(asked));
+localStorage.setItem(POINTS_KEY,String(getPoints()+2));
+addMessage("INVESTIGATION SYSTEM","+2 Investigation Points earned!","system");
+}else{
+addMessage("INVESTIGATION SYSTEM","You already asked this question. No extra points.","system");
+}
+button.disabled=true;
+button.innerHTML="<small>ASKED ✓</small>"+item[0];
+updatePoints();
+}
+groups.forEach((group,groupIndex)=>{
+const heading=document.createElement("div");
+heading.className="category";
+heading.textContent=group.name;
+questionGroups.appendChild(heading);
+const list=document.createElement("div");
+list.className="question-list";
+group.questions.forEach((item,questionIndex)=>{
+const button=document.createElement("button");
+button.className="question";
+button.innerHTML="<small>QUESTION "+(questionIndex+1)+"</small>"+item[0];
+const id="evelyn-"+groupIndex+"-"+questionIndex;
+if(getAsked().includes(id)){
+button.disabled=true;
+button.innerHTML="<small>ASKED ✓</small>"+item[0];
+}
+button.addEventListener("click",()=>askQuestion(groupIndex,questionIndex,button));
+list.appendChild(button);
+});
+questionGroups.appendChild(list);
+});
+updatePoints();
+</script>
+</body>
+</html>

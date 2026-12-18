@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 005 — The Last Invitation | The Detective Archives</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #171411;
+  --dark: #211b18;
+  --panel: #2b231f;
+  --burgundy: #603b38;
+  --gold: #c2a77e;
+  --paper: #e8ddc8;
+  --muted: #a99b86;
+  --line: rgba(194,167,126,.28);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--paper);
+  font-family: 'Lato', sans-serif;
+  line-height: 1.7;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+
+button { font: inherit; }
+a { color: var(--gold); }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(23,20,17,.95);
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: var(--gold);
+}
+
+.case-number {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px;
+  background:
+    linear-gradient(rgba(15,12,10,.55), rgba(15,12,10,.92)),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85") center/cover;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-content { max-width: 850px; }
+
+.eyebrow {
+  color: var(--gold);
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(55px, 9vw, 105px);
+  line-height: .95;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.hero-subtitle {
+  font-family: 'Special Elite', cursive;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.hero-description {
+  max-width: 570px;
+  margin: 25px auto 0;
+  color: #d0c4b1;
+  font-size: 15px;
+}
+
+.section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 85px 28px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(38px, 5vw, 55px);
+  margin: 0 0 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto;
+}
+
+.story {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  color: #cfc2ad;
+  font-size: 16px;
+}
+
+.story strong { color: var(--gold); }
+
+.letter-wrap {
+  max-width: 700px;
+  margin: 55px auto 0;
+  padding: 14px;
+  background: #362b25;
+  border: 1px solid var(--gold);
+  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+  transform: rotate(-.5deg);
+}
+
+.letter {
+  background: var(--paper);
+  color: #30251e;
+  padding: 38px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.letter .letter-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.letter p {
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.letter .signature {
+  font-family: 'Special Elite', cursive;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.character-card {
+  background: var(--dark);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.character-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: saturate(.78);
+  background: #302720;
+}
+
+.character-info { padding: 18px; }
+
+.character-info h3 {
+  font-size: 25px;
+  margin: 0;
+  color: var(--paper);
+}
+
+.character-info .occupation {
+  color: var(--gold);
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 4px 0 12px;
+}
+
+.character-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.photo-credit {
+  display: block;
+  margin-top: 12px;
+  color: #8f806d;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.rule {
+  border: 1px solid var(--line);
+  padding: 25px;
+  background: var(--dark);
+  text-align: center;
+}
+
+.rule .number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  color: var(--gold);
+}
+
+.rule h3 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.rule p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.warning {
+  max-width: 760px;
+  margin: 50px auto 0;
+  border: 1px solid var(--burgundy);
+  background: rgba(96,59,56,.16);
+  padding: 25px;
+  text-align: center;
+}
+
+.warning h3 {
+  color: #c58d83;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.warning p {
+  color: #c6b5a4;
+  font-size: 13px;
+  margin: 0;
+}
+
+.primary-button {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  background: var(--burgundy);
+  color: var(--paper);
+  padding: 15px 35px;
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.primary-button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.start-area {
+  text-align: center;
+  padding: 0 20px 90px;
+}
+
+.start-area p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--line);
+  color: #827563;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+  .character-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 17px 5%; }
+  .brand { font-size: 10px; letter-spacing: 1px; }
+  .case-number { font-size: 10px; }
+  .section { padding: 60px 18px; }
+  .character-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .character-card img { height: 210px; }
+  .character-info { padding: 12px; }
+  .character-info h3 { font-size: 21px; }
+  .character-info p { font-size: 12px; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .letter { padding: 25px 18px; }
+  .letter p { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">THE DETECTIVE ARCHIVES</div>
+  <div class="case-number">CASE FILE NO. 005</div>
+</header>
+
+<!-- PREVIEW PAGE -->
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE DETECTIVE ARCHIVES PRESENT</div>
+    <h1>The Last<br>Invitation</h1>
+    <div class="hero-subtitle">EIGHT MEN. SEVEN SECRETS. ONE LIAR.</div>
+    <p class="hero-description">
+      Ravenswood Mansion, November 1928. Eight strangers receive
+      an invitation they cannot ignore. By midnight, one of them
+      will be exposed.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <p>Case Background</p>
+    <h2>The Invitation</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="story">
+    <p>
+      At exactly <strong>9:00 PM</strong>, eight men arrive at
+      the isolated Ravenswood Mansion. Each has received a black
+      envelope containing a secret from their past — something
+      they believed nobody else knew.
+    </p>
+
+    <p>
+      Inside the mansion, they discover a letter. Its message is
+      simple: seven of them are innocent. One person wrote all
+      eight invitations, knows every secret, and has been hiding
+      among them.
+    </p>
+
+    <p>
+      The guests have until <strong>midnight</strong> to discover
+      who sent the invitations. But there is one thing they do not
+      know: the person they are searching for is already standing
+      among them.
+    </p>
+  </div>
+
+  <div class="letter-wrap">
+    <div class="letter">
+      <div class="letter-title">A MESSAGE FOR THE EIGHT GUESTS</div>
+      <p>
+        "You have all been invited for a reason.<br>
+        Seven of you are innocent.<br>
+        One of you is responsible for every letter.<br><br>
+        You have until midnight to discover the truth.<br>
+        Trust carefully. Everyone has something to hide."
+      </p>
+      <div class="signature">— YOUR HOST</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <p>The Guests</p>
+    <h2>Eight Faces, Eight Secrets</h2>
+    <div class="divider"></div>
+    <p>Every guest has a past. Every guest has a reason to lie.</p>
+  </div>
+
+  <div class="character-grid">
+
+    <article class="character-card">
+      <img src="https://image.tmdb.org/t/p/original/8RuceMebJLyAnVBiQwBklghTlUu.jpg" alt="Ben Miller portrait">
+      <div class="character-info">
+        <h3>Ben Miller</h3>
+        <div class="occupation">27 · JOURNALIST</div>
+        <p>A curious reporter who has spent years investigating other people's secrets. He claims he has nothing to hide.</p>
+        <span class="photo-credit">Portrait: Chen Zheyuan</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://pbs.twimg.com/media/HB5P8wIaMAAIg3d.jpg" alt="Jack Wilson portrait">
+      <div class="character-info">
+        <h3>Jack Wilson</h3>
+        <div class="occupation">30 · DOCTOR</div>
+        <p>A respected doctor with a quiet manner. He seems calm, but becomes uncomfortable when asked about his past.</p>
+        <span class="photo-credit">Portrait: Song Kang</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://i.vgt.vn/2024/5/2/bright-vachirawit-win-metawin-vo-cung-than-thiet-tai-ngo-hau-xac-nhan-hen-ho-7ec-7153737.png" alt="Leo Carter portrait">
+      <div class="character-info">
+        <h3>Leo Carter</h3>
+        <div class="occupation">28 · BUSINESSMAN</div>
+        <p>Charming and confident. His wealth has opened many doors, but not every deal he made was honest.</p>
+        <span class="photo-credit">Portrait: Bright Vachirawit</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://media.komchadluek.net/uploads/images/contents/w1024/2021/11/lyuA0Eoo1bPi98srab8h.webp?x-image-process=style%2Flg-webp" alt="Sam Brooks portrait">
+      <div class="character-info">
+        <h3>Sam Brooks</h3>
+        <div class="occupation">26 · ACTOR</div>
+        <p>A rising stage actor who knows how to perform for an audience. It is difficult to tell when he is being sincere.</p>
+        <span class="photo-credit">Portrait: Win Metawin</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://images.entertainment.ie/person/b3kmtLVQtgywB1QKWYHoNLsdqSO.jpg" alt="Max Turner portrait">
+      <div class="character-info">
+        <h3>Max Turner</h3>
+        <div class="occupation">32 · PROFESSOR</div>
+        <p>An intelligent academic who believes every mystery has a logical explanation. He notices more than he says.</p>
+        <span class="photo-credit">Portrait: Bai Jingting</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://www.film.ru/sites/default/files/people/50360030-4993926.jpg" alt="Adam Reed portrait">
+      <div class="character-info">
+        <h3>Adam Reed</h3>
+        <div class="occupation">29 · FORMER POLITICIAN</div>
+        <p>Once a familiar public figure. His career ended suddenly, and he refuses to explain exactly why.</p>
+        <span class="photo-credit">Portrait: Gabriel Guevara</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://s.isanook.com/mv/0/ui/36/182859/s_1164417.jpg" alt="Eli Parker portrait">
+      <div class="character-info">
+        <h3>Eli Parker</h3>
+        <div class="occupation">25 · FORMER EMPLOYEE</div>
+        <p>He once worked for a powerful family. He knows things that powerful people would rather keep buried.</p>
+        <span class="photo-credit">Portrait: Tian Xu Ning</span>
+      </div>
+    </article>
+
+    <article class="character-card">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/Features221/v4/b9/54/c6/b954c621-5dd9-e8c6-8b06-ca16c1428880/mzl.lrvqjvla.jpg/800x800vb.webp" alt="Noah Reed portrait">
+      <div class="character-info">
+        <h3>Noah Reed</h3>
+        <div class="occupation">28 · QUIET STRANGER</div>
+        <p>A reserved guest who says very little. He appears to be just another person caught in an unfortunate situation.</p>
+        <span class="photo-credit">Portrait: Pavel Naret</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <p>Before You Begin</p>
+    <h2>How It Works</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="rules-grid">
+    <div class="rule">
+      <div class="number">01</div>
+      <h3>Talk</h3>
+      <p>Speak with the seven other guests. Ask questions and listen carefully to their answers.</p>
+    </div>
+    <div class="rule">
+      <div class="number">02</div>
+      <h3>Stay Calm</h3>
+      <p>Build trust, avoid suspicious answers, and never let the others discover your real identity.</p>
+    </div>
+    <div class="rule">
+      <div class="number">03</div>
+      <h3>Survive the Vote</h3>
+      <p>At midnight, the guests will accuse someone. Make sure they choose the wrong person.</p>
+    </div>
+  </div>
+
+  <div class="warning">
+    <h3>A Secret You Must Keep</h3>
+    <p>
+      You are not the detective. You are not an innocent guest.
+      You are the person who sent the invitations. Your task is
+      to convince everyone that you are just another victim.
+    </p>
+  </div>
+</section>
+
+<div class="start-area">
+  <p>RAVENSWOOD MANSION · NOVEMBER 1928 · 9:00 PM</p>
+  <a class="primary-button" href="mansion.html">Enter the Mansion</a>
+</div>
+
+<footer>
+  THE DETECTIVE ARCHIVES · CASE 005 · THE LAST INVITATION
+</footer>
+
+</body>
+</html>

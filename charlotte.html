@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview | Charlotte Hayes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#111820;
+    --panel:#202c35;
+    --navy:#344957;
+    --gold:#c2a77e;
+    --paper:#e8ddc8;
+    --muted:#a5b0b5;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(circle at top,#293c49,#111820 72%);
+    color:var(--paper);
+    font-family:Lato,sans-serif;
+}
+header{
+    padding:17px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px solid #526675;
+    background:#0b1117e8;
+}
+.logo{
+    color:var(--gold);
+    font:13px 'Special Elite',cursive;
+    letter-spacing:2px;
+}
+.back{color:var(--paper);text-decoration:none;font-size:12px}
+.back:hover{color:var(--gold)}
+.points{
+    border:1px solid var(--gold);
+    padding:9px 14px;
+    color:var(--gold);
+    font-size:12px;
+    white-space:nowrap;
+}
+main{max-width:1100px;margin:auto;padding:32px 22px}
+.profile{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding-bottom:24px;
+    border-bottom:1px solid #526675;
+}
+.profile img{
+    width:125px;
+    height:155px;
+    object-fit:cover;
+    object-position:center 25%;
+    border:2px solid var(--gold);
+}
+.role{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+h1{
+    font:600 42px 'Cormorant Garamond',serif;
+    margin:7px 0;
+}
+.description{
+    color:#bdc8cb;
+    font-size:14px;
+    line-height:1.7;
+    max-width:520px;
+}
+.status{
+    color:var(--muted);
+    font:12px 'Special Elite',cursive;
+    margin-top:12px;
+}
+.chat{
+    height:360px;
+    overflow-y:auto;
+    padding:25px 5px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    scroll-behavior:smooth;
+}
+.message{
+    max-width:78%;
+    padding:14px 17px;
+    line-height:1.7;
+    font-size:14px;
+    animation:appear .2s ease;
+}
+@keyframes appear{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.charlotte{
+    align-self:flex-start;
+    background:#263945;
+    border-left:3px solid #607d8d;
+}
+.player{
+    align-self:flex-end;
+    background:#514b3d;
+    border-right:3px solid var(--gold);
+}
+.system{
+    align-self:center;
+    background:#192630;
+    border:1px solid #526675;
+    color:var(--gold);
+    text-align:center;
+    font-size:12px;
+}
+.sender{
+    display:block;
+    color:var(--gold);
+    font:11px 'Special Elite',cursive;
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+.question-area{
+    border-top:1px solid #526675;
+    padding-top:18px;
+}
+.question-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+.question-heading h2{
+    font:500 25px 'Cormorant Garamond',serif;
+    margin:0;
+}
+.question-heading span{font-size:11px;color:var(--muted)}
+.category{
+    color:var(--gold);
+    font:11px 'Special Elite',cursive;
+    letter-spacing:1px;
+    margin:15px 0 8px;
+}
+.question-list{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding:5px 2px 15px;
+    scroll-behavior:smooth;
+}
+.question-list::-webkit-scrollbar{height:6px}
+.question-list::-webkit-scrollbar-track{background:#17232c}
+.question-list::-webkit-scrollbar-thumb{background:var(--gold)}
+.question{
+    flex:0 0 225px;
+    min-height:88px;
+    padding:13px;
+    text-align:left;
+    border:1px solid #526675;
+    background:#202c35;
+    color:var(--paper);
+    font:13px/1.5 Lato,sans-serif;
+    cursor:pointer;
+    transition:.2s;
+}
+.question:hover:not(:disabled){
+    background:#344957;
+    border-color:var(--gold);
+    transform:translateY(-3px);
+}
+.question:disabled{
+    opacity:.42;
+    cursor:default;
+}
+.question small{
+    display:block;
+    color:var(--gold);
+    font:10px 'Special Elite',cursive;
+    margin-bottom:7px;
+}
+.reward{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:600px){
+    header{flex-wrap:wrap}
+    .logo{display:none}
+    .profile{gap:14px;align-items:flex-start}
+    .profile img{width:95px;height:125px}
+    h1{font-size:31px}
+    .chat{height:350px}
+    .message{max-width:92%}
+}
+</style>
+</head>
+
+<body>
+<header>
+    <a class="back" href="necklace-game.html">← BACK TO INVESTIGATION</a>
+    <div class="logo">THE DETECTIVE ARCHIVES</div>
+    <div class="points">POINTS: <span id="points">0</span></div>
+</header>
+
+<main>
+<section class="profile">
+    <img src="https://i.pinimg.com/originals/a0/42/c9/a042c93db8e8b4e2558d29779fc253a4.jpg" alt="Charlotte Hayes">
+    <div>
+        <div class="role">Suspect No. 002 · Journalist</div>
+        <h1>Charlotte Hayes</h1>
+        <p class="description">Observant · Direct · Curious<br>
+        A journalist who believes that asking uncomfortable questions is the only way to uncover the truth.</p>
+        <div class="status">● Currently being interviewed</div>
+    </div>
+</section>
+
+<section class="chat" id="chat">
+    <div class="message charlotte">
+        <span class="sender">CHARLOTTE HAYES</span>
+        I assume you're here to ask questions. Go ahead. I have nothing against a little investigation.
+    </div>
+</section>
+
+<section class="question-area">
+    <div class="question-heading">
+        <h2>Choose a question</h2>
+        <span>Scroll sideways →</span>
+    </div>
+    <div id="questionGroups"></div>
+    <div class="reward">+2 points for every new question · Repeated questions earn no extra points.</div>
+</section>
+</main>
+
+<script>
+const POINTS_KEY = "necklaceInvestigationPoints";
+const QUESTIONS_KEY = "necklaceAskedQuestions";
+
+const groups = [
+{
+    name:"ABOUT CHARLOTTE",
+    questions:[
+        ["Why were you invited to Blackwood Manor?","An invitation from Eleanor herself. I had been writing about wealthy families and their influence. She apparently found my work interesting."],
+        ["Are you investigating the Blackwood family?","I'm a journalist. Investigating is my profession. But I haven't written anything about Eleanor without checking my facts first."],
+        ["Did you know about the necklace before tonight?","Of course. Everyone who has visited the manor has heard about it. Eleanor was rather proud of that necklace."],
+        ["Where were you when the necklace disappeared?","I was in the drawing room. I had been speaking with Oliver earlier, but he left before I did."],
+        ["Do you believe someone deliberately planned this theft?","Possibly. A locked cabinet and a valuable necklace make for an interesting situation. But I would rather have evidence before making accusations."]
+    ]
+},
+{
+    name:"ABOUT ISABELLA",
+    questions:[
+        ["What do you think of Isabella?","She's clearly unhappy with Eleanor. I've heard that Eleanor refused to help her financially. I imagine that hurt."],
+        ["Did Isabella ever discuss her financial problems with you?","She didn't tell me directly, but she became rather defensive when I asked about her recent activities. That made me curious."],
+        ["Have you noticed Isabella behaving strangely?","She speaks very bitterly about Eleanor. Sometimes I wonder whether her anger is clouding her judgement."],
+        ["Did you see Isabella near the necklace?","Earlier in the evening, yes. She was in the gallery for a short while. I couldn't tell what she was doing."],
+        ["Do you think Isabella is capable of stealing it?","Anyone is capable of making a poor decision when they're desperate. But suspicion isn't proof."]
+    ]
+},
+{
+    name:"ABOUT EVELYN",
+    questions:[
+        ["How would you describe Evelyn?","Quiet. Almost too quiet. She seems to notice everything but rarely volunteers information."],
+        ["Did you notice her fear tonight?","Yes. When the theft was announced, she looked genuinely frightened. I initially thought she knew something about the necklace."],
+        ["Have you spoken to Evelyn about the gallery?","Briefly. She changed the subject almost immediately. I didn't press her."],
+        ["Does Evelyn have a close relationship with Eleanor?","She seems to. Eleanor spoke rather warmly about her. I wonder whether Evelyn feels indebted to the family."],
+        ["Do you suspect Evelyn?","Her behaviour is unusual, certainly. But fear can have many explanations. I wouldn't accuse her based on that alone."]
+    ]
+},
+{
+    name:"ABOUT THEODORE",
+    questions:[
+        ["What do you know about Theodore's inheritance dispute?","Only that there have been disagreements between him and Eleanor. I tried asking him about it, but he gave me a very polished answer."],
+        ["Have you noticed Theodore meeting anyone privately?","Sebastian. Twice, if my memory serves me correctly. They seemed to be discussing something important."],
+        ["Does Theodore seem worried about the theft?","Not particularly. He seems more concerned with maintaining his composure than expressing any emotion."],
+        ["Do you think he wants Eleanor's company?","Most heirs are interested in their inheritance. Whether Theodore is different, I cannot say."],
+        ["Would you consider Theodore suspicious?","Yes, but not because he's quiet. It's because he seems very careful about what he chooses to reveal."]
+    ]
+},
+{
+    name:"ABOUT OLIVER",
+    questions:[
+        ["What was Oliver discussing with Eleanor?","Business. He seemed disappointed after speaking with her, although he didn't make a scene."],
+        ["Did you speak with Oliver tonight?","Yes. We spoke briefly in the drawing room. He seemed distracted and kept checking the time."],
+        ["Has Oliver mentioned his financial situation?","No. But I've heard that his company hasn't been doing particularly well."],
+        ["Did Oliver seem interested in the necklace?","Not especially. In fact, he seemed almost bored whenever anyone mentioned it."],
+        ["Could his business troubles be a motive?","Possibly. A valuable necklace could solve a lot of financial problems. But again, we need something more substantial."]
+    ]
+},
+{
+    name:"ABOUT SEBASTIAN",
+    questions:[
+        ["What do you know about Sebastian?","He's the family lawyer. A man who knows how to keep his words carefully arranged. I've tried speaking with him, but he doesn't offer much."],
+        ["Did you notice his reaction when the theft was announced?","Very dramatic. He was furious. He immediately demanded that everyone be questioned."],
+        ["Have you ever investigated Sebastian?","Not particularly. His professional reputation is respectable, and I haven't found a reason to question it."],
+        ["Why do you think he spends so much time with Theodore?","That's something I've wondered myself. They seem to have private matters to discuss. I don't know what those matters are."],
+        ["Do you think Sebastian could be involved?","I wouldn't exclude him. He knows the family, the household and its affairs. But I haven't seen anything that directly connects him to the theft."]
+    ]
+}
+];
+
+const chat = document.getElementById("chat");
+const questionGroups = document.getElementById("questionGroups");
+const pointsDisplay = document.getElementById("points");
+
+function getAsked(){
+    return JSON.parse(localStorage.getItem(QUESTIONS_KEY) || "[]");
+}
+
+function getPoints(){
+    return Number(localStorage.getItem(POINTS_KEY)) || 0;
+}
+
+function updatePoints(){
+    pointsDisplay.textContent = getPoints();
+}
+
+function addMessage(sender, text, type){
+    const bubble = document.createElement("div");
+    bubble.className = "message " + type;
+
+    const name = document.createElement("span");
+    name.className = "sender";
+    name.textContent = sender;
+
+    const content = document.createElement("div");
+    content.textContent = text;
+
+    bubble.append(name, content);
+    chat.appendChild(bubble);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function askQuestion(groupIndex, questionIndex, button){
+    const item = groups[groupIndex].questions[questionIndex];
+    const id = "charlotte-" + groupIndex + "-" + questionIndex;
+
+    addMessage("YOU", item[0], "player");
+    addMessage("CHARLOTTE HAYES", item[1], "charlotte");
+
+    const asked = getAsked();
+
+    if(!asked.includes(id)){
+        asked.push(id);
+        localStorage.setItem(QUESTIONS_KEY, JSON.stringify(asked));
+        localStorage.setItem(POINTS_KEY, String(getPoints() + 2));
+        addMessage("INVESTIGATION SYSTEM", "+2 Investigation Points earned!", "system");
+    } else {
+        addMessage("INVESTIGATION SYSTEM", "You already asked this question. No extra points.", "system");
+    }
+
+    button.disabled = true;
+    button.innerHTML = "<small>ASKED ✓</small>" + item[0];
+    updatePoints();
+}
+
+groups.forEach((group, groupIndex) => {
+    const heading = document.createElement("div");
+    heading.className = "category";
+    heading.textContent = group.name;
+    questionGroups.appendChild(heading);
+
+    const list = document.createElement("div");
+    list.className = "question-list";
+
+    group.questions.forEach((item, questionIndex) => {
+        const button = document.createElement("button");
+        button.className = "question";
+        button.innerHTML = "<small>QUESTION " + (questionIndex + 1) + "</small>" + item[0];
+
+        const id = "charlotte-" + groupIndex + "-" + questionIndex;
+
+        if(getAsked().includes(id)){
+            button.disabled = true;
+            button.innerHTML = "<small>ASKED ✓</small>" + item[0];
+        }
+
+        button.addEventListener("click", () => {
+            askQuestion(groupIndex, questionIndex, button);
+        });
+
+        list.appendChild(button);
+    });
+
+    questionGroups.appendChild(list);
+});
+
+updatePoints();
+</script>
+</body>
+</html>

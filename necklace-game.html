@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 001 | The Investigation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark: #191612;
+  --brown: #30251e;
+  --burgundy: #70413e;
+  --gold: #c2a77e;
+  --paper: #eee2cb;
+  --ink: #30271f;
+  --muted: #a99a83;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--dark);
+  color: var(--paper);
+  font-family: 'Lato', sans-serif;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #4c3b2d;
+}
+
+.logo {
+  font-family: 'Special Elite', cursive;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.back:hover {
+  color: var(--gold);
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 40px;
+  background:
+    linear-gradient(#191612b8, #191612),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.case-number {
+  color: var(--gold);
+  font-family: 'Special Elite', cursive;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: #c4b59d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.points-bar {
+  max-width: 1050px;
+  margin: 25px auto 0;
+  padding: 16px 22px;
+  border: 1px solid #66533b;
+  background: #29211be8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.points-label {
+  color: #c9b99f;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.points-number {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 25px 80px;
+}
+
+.section-heading {
+  margin: 42px 0 20px;
+}
+
+.section-heading span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-family: 'Special Elite', cursive;
+}
+
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  font-weight: 500;
+  margin-top: 7px;
+}
+
+.section-heading p {
+  color: #a99a83;
+  font-size: 13px;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+
+/* RULES */
+
+.rules {
+  background: #29211e;
+  border: 1px solid #574432;
+  border-radius: 9px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.rule {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rule-icon {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.rule h3 {
+  font-size: 13px;
+  color: var(--paper);
+  margin-bottom: 5px;
+}
+
+.rule p {
+  font-size: 12px;
+  color: #b6a58c;
+  line-height: 1.6;
+}
+
+/* SUSPECT CARDS */
+
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 19px;
+}
+
+.suspect-card {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid #594735;
+  text-decoration: none;
+  color: white;
+  background: #30251e;
+  transition: .3s;
+}
+
+.suspect-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.suspect-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+  filter: saturate(.75);
+}
+
+.suspect-card:hover img {
+  transform: scale(1.06);
+  filter: saturate(1);
+}
+
+.suspect-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 20%,
+    #17141155 50%,
+    #171411f5 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 19px;
+}
+
+.suspect-overlay span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.suspect-overlay h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.suspect-overlay p {
+  font-size: 11px;
+  color: #d0c1a9;
+}
+
+.chat-arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+/* CLUES */
+
+.clue-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.clue-card {
+  min-height: 175px;
+  background: #29211e;
+  border: 1px solid #584633;
+  border-radius: 8px;
+  padding: 19px;
+  text-align: left;
+  color: var(--paper);
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.clue-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  background: #382a22;
+}
+
+.clue-card.unlocked {
+  border-color: #a48a5e;
+  background: #382b21;
+}
+
+.clue-icon {
+  font-size: 27px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.clue-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.clue-status {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.clue-card.locked .clue-status {
+  color: #aa9b85;
+}
+
+.clue-card .number {
+  position: absolute;
+  right: 13px;
+  top: 12px;
+  font-size: 11px;
+  color: #a18a68;
+}
+
+/* CLUE MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #090806dc;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.paper {
+  width: 100%;
+  max-width: 570px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 42px 40px;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, #f5e9d1, #e7d6b8);
+  box-shadow: 0 20px 80px #0009;
+  border: 1px solid #bca47e;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px) scale(.97);}
+  to {opacity: 1; transform: translateY(0) scale(1);}
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #b9a17d;
+  pointer-events: none;
+}
+
+.paper-top {
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #876a46;
+}
+
+.paper h2 {
+  font-family: 'Cormorant Garamond', serif;
+  text-align: center;
+  font-size: 36px;
+  margin: 22px 0;
+  font-weight: 600;
+}
+
+.paper-divider {
+  width: 65px;
+  height: 1px;
+  background: #9c8059;
+  margin: 0 auto 23px;
+}
+
+.paper-content {
+  font-size: 16px;
+  line-height: 1.9;
+  text-align: center;
+  color: #47382b;
+  padding: 0 8px;
+}
+
+.paper-footer {
+  text-align: center;
+  margin-top: 30px;
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8c704b;
+}
+
+.close-paper {
+  display: block;
+  margin: 30px auto 0;
+  background: #48342b;
+  color: #f2e5cd;
+  padding: 11px 28px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.close-paper:hover {
+  background: #765044;
+}
+
+.modal-close {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  color: #6a5038;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* FINAL ACCUSATION */
+
+.accusation-box {
+  background: #29211e;
+  border: 1px solid #66533b;
+  border-radius: 9px;
+  padding: 28px;
+  text-align: center;
+}
+
+.accusation-box > p {
+  color: #b6a58c;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.accusation-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.accusation-button {
+  background: #30251e;
+  color: var(--paper);
+  border: 1px solid #66533b;
+  padding: 17px 12px;
+  cursor: pointer;
+  transition: .25s;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+}
+
+.accusation-button:hover:not(:disabled) {
+  background: #563332;
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.accusation-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.accusation-result {
+  display: none;
+  margin-top: 25px;
+  padding: 28px 22px;
+  background: #211915;
+  border: 1px solid #806648;
+  text-align: center;
+  animation: appear .4s ease;
+}
+
+.accusation-result.show {
+  display: block;
+}
+
+.result-emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.accusation-result h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.accusation-result p {
+  color: #d0c1a9;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 13px;
+}
+
+.accusation-result .truth-heading {
+  color: var(--gold);
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 24px 0 12px;
+}
+
+.accusation-result .final-truth {
+  color: var(--paper);
+  border-top: 1px solid #66533b;
+  padding-top: 18px;
+}
+
+.play-again {
+  margin-top: 20px;
+  padding: 11px 22px;
+  background: #48342b;
+  color: #f2e5cd;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.play-again:hover {
+  background: #765044;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  border-top: 1px solid #49382b;
+  padding: 25px;
+  color: #887966;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .suspects {grid-template-columns: repeat(2, 1fr);}
+  .clue-grid {grid-template-columns: repeat(2, 1fr);}
+  .rules {grid-template-columns: 1fr;}
+}
+
+@media(max-width: 600px) {
+  .accusation-options {grid-template-columns: 1fr;}
+}
+
+@media(max-width: 480px) {
+  header {padding: 18px 5%;}
+  main {padding: 20px 15px 60px;}
+  .suspects {gap: 10px;}
+  .suspect-card {height: 225px;}
+  .suspect-overlay h3 {font-size: 22px;}
+  .clue-grid {gap: 10px;}
+  .clue-card {padding: 14px; min-height: 160px;}
+  .clue-card h3 {font-size: 18px;}
+  .paper {padding: 40px 25px;}
+  .paper h2 {font-size: 30px;}
+  .accusation-box {padding: 20px 14px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE DETECTIVE ARCHIVES</div>
+  <a class="back" href="necklace.html" onclick="resetCaseProgress()">← Back to Case File</a>
+</header>
+
+<section class="hero">
+  <div class="case-number">CASE 001 · INVESTIGATION IN PROGRESS</div>
+  <h1>The Missing Necklace</h1>
+  <p>
+    Blackwood Manor · November 14, 1924<br>
+    Six guests. One missing necklace. Too many secrets.
+  </p>
+
+  <div class="points-bar">
+    <div>
+      <div class="points-label">YOUR INVESTIGATION POINTS</div>
+      <div class="points-number"><span id="points">0</span> PTS</div>
+    </div>
+    <div style="text-align:right">
+      <div class="points-label">CLUES DISCOVERED</div>
+      <div class="points-number" style="font-size:25px">
+        <span id="clueCount">0</span> / 8
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section>
+    <div class="section-heading">
+      <span>BEFORE YOU BEGIN</span>
+      <h2>Investigation Rules</h2>
+      <p>Read carefully, detective. Every question and every clue matters.</p>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <div class="rule-icon">✦</div>
+        <div>
+          <h3>Ask Questions</h3>
+          <p>Every new question you ask a suspect earns you 2 Investigation Points.</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">✦</div>
+        <div>
+          <h3>Earn Points</h3>
+          <p>Ask 5 new questions to earn 10 points. Repeating a question won't earn extra points.</p>
+        </div>
+      </div>
+
+      <div class="rule">
+        <div class="rule-icon">✦</div>
+        <div>
+          <h3>Unlock Clues</h3>
+          <p>Each clue costs 10 points. Choose ANY clue you want from the Clue Box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <span>THE SIX GUESTS</span>
+      <h2>Question the Suspects</h2>
+      <p>Choose someone to begin a conversation. Everyone has something to hide.</p>
+    </div>
+
+    <div class="suspects">
+
+      <a class="suspect-card" href="isabella.html">
+        <img
+          src="https://www.iscihaber.net/cropImages/1280x/uploads/haberler/2025/11/FgxS-arafta-dizisinin-mercani-ilsu-demirci-kimdir-kac-yasinda-ve-nereli.jpg"
+          alt="İlsu Demirci, who plays Mercan in Arafta">
+        <div class="suspect-overlay">
+          <span>Suspect 01</span>
+          <h3>Isabella Rose</h3>
+          <p>The resentful socialite</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+      <a class="suspect-card" href="charlotte.html">
+        <img
+          src="https://i.pinimg.com/originals/a0/42/c9/a042c93db8e8b4e2558d29779fc253a4.jpg"
+          alt="Zhao Lusi, who plays Sang Zhi in Hidden Love">
+        <div class="suspect-overlay">
+          <span>Suspect 02</span>
+          <h3>Charlotte Hayes</h3>
+          <p>The curious journalist</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+      <a class="suspect-card" href="evelyn.html">
+        <img
+          src="https://m.media-amazon.com/images/M/MV5BZGYwODUxMzUtOWU0Yi00ODZjLTlkYWMtMzAwNGM5ZTg3NmY5XkEyXkFqcGc%40._V1_.jpg"
+          alt="Afra Saraçoğlu, who plays Seyran in Golden Boy">
+        <div class="suspect-overlay">
+          <span>Suspect 03</span>
+          <h3>Evelyn Clarke</h3>
+          <p>The frightened family friend</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+      <a class="suspect-card" href="theodore.html">
+        <img
+          src="https://image.posta.com.tr/i/posta/75/750x0/6179443c45d2a0aac46c2026.jpg"
+          alt="Leonardo DiCaprio as Jack Dawson in Titanic">
+        <div class="suspect-overlay">
+          <span>Suspect 04</span>
+          <h3>Theodore Blackwood</h3>
+          <p>The ambitious heir</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+      <a class="suspect-card" href="oliver.html">
+        <img
+          src="https://cdn1.ntv.com.tr/gorsel/4VyC_8z_CUeeAQqgv9SaOQ.jpg?mode=both&amp;scale=both&amp;v=1734874252338&amp;width=1000"
+          alt="Mert Ramazan Demir, who plays Ferit in Golden Boy">
+        <div class="suspect-overlay">
+          <span>Suspect 05</span>
+          <h3>Oliver Bennett</h3>
+          <p>The struggling businessman</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+      <a class="suspect-card" href="sebastian.html">
+        <img
+          src="https://images.plex.tv/photo?scale=1&amp;size=large-1920&amp;url=https%3A%2F%2Fmetadata-static.plex.tv%2F1%2Fpeople%2F10410758f6514f299be4a3bd7e69b9a9.jpg"
+          alt="Emin Günenç, who plays Ateş in Arafta">
+        <div class="suspect-overlay">
+          <span>Suspect 06</span>
+          <h3>Sebastian Reed</h3>
+          <p>The Blackwood family lawyer</p>
+        </div>
+        <div class="chat-arrow">↗</div>
+      </a>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <span>CLASSIFIED EVIDENCE</span>
+      <h2>The Clue Box</h2>
+      <p>Eight secrets are waiting to be discovered. Spend 10 points to unlock any clue.</p>
+    </div>
+
+    <div class="clue-grid" id="clueGrid"></div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <span>THE FINAL DECISION</span>
+      <h2>Who Stole the Necklace?</h2>
+      <p>You've questioned the guests and examined the evidence. It's time to name your culprit.</p>
+    </div>
+
+    <div class="accusation-box">
+      <p>
+        Choose the person you believe is responsible for the disappearance
+        of Eleanor Blackwood's diamond necklace. Think carefully.
+        You only get one final accusation.
+      </p>
+
+      <div class="accusation-options">
+        <button class="accusation-button" onclick="makeAccusation('isabella')">Isabella Rose</button>
+        <button class="accusation-button" onclick="makeAccusation('charlotte')">Charlotte Hayes</button>
+        <button class="accusation-button" onclick="makeAccusation('evelyn')">Evelyn Clarke</button>
+        <button class="accusation-button" onclick="makeAccusation('theodore')">Theodore Blackwood</button>
+        <button class="accusation-button" onclick="makeAccusation('oliver')">Oliver Bennett</button>
+        <button class="accusation-button" onclick="makeAccusation('sebastian')">Sebastian Reed</button>
+      </div>
+
+      <div class="accusation-result" id="accusationResult">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <h3 id="resultTitle"></h3>
+        <p id="resultMessage"></p>
+
+        <div class="truth-heading">THE TRUTH BEHIND THE NECKLACE</div>
+        <p class="final-truth" id="finalTruth"></p>
+
+        <button class="play-again" onclick="resetAccusation()">TRY AGAIN</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="clueModal">
+  <div class="paper">
+    <button class="modal-close" onclick="closeClue()">×</button>
+    <div class="paper-top">BLACKWOOD MANOR · CONFIDENTIAL</div>
+    <h2 id="paperTitle"></h2>
+    <div class="paper-divider"></div>
+    <div class="paper-content" id="paperContent"></div>
+    <div class="paper-footer">END OF EVIDENCE · CASE 001</div>
+    <button class="close-paper" onclick="closeClue()">CLOSE CLUE</button>
+  </div>
+</div>
+
+<footer>
+  THE DETECTIVE ARCHIVES · CASE 001 · EVERY SECRET HAS A STORY
+</footer>
+
+<script>
+const POINTS_KEY = "necklaceInvestigationPoints";
+const CLUES_KEY = "necklaceUnlockedClues";
+const QUESTIONS_KEY = "necklaceAskedQuestions";
+const ACCUSATION_KEY = "necklaceFinalAccusation";
+
+/* RESET ALL PROGRESS WHEN LEAVING FOR THE CASE FILE */
+
+function resetCaseProgress() {
+  localStorage.removeItem(POINTS_KEY);
+  localStorage.removeItem(CLUES_KEY);
+  localStorage.removeItem(QUESTIONS_KEY);
+  localStorage.removeItem(ACCUSATION_KEY);
+}
+
+let points = Number(localStorage.getItem(POINTS_KEY)) || 0;
+let unlockedClues = JSON.parse(localStorage.getItem(CLUES_KEY) || "[]");
+
+const clues = [
+  {
+    title: "The Hidden Secret",
+    icon: "💎",
+    content: "The necklace contains a tiny chip that holds important information about the Blackwood family. Nobody knows about it except Sebastian."
+  },
+  {
+    title: "Theodore's True Nature",
+    icon: "🗝️",
+    content: "Theodore cares more about the family property and company than his family. He would do almost anything to get what he wants."
+  },
+  {
+    title: "Sebastian's Secret Deal",
+    icon: "📜",
+    content: "Theodore promised Sebastian 50% ownership of the family company if he revealed the family's hidden secret."
+  },
+  {
+    title: "Isabella's Resentment",
+    icon: "🥀",
+    content: "Isabella once considered Eleanor her closest friend. But after Eleanor refused to help her financially, Isabella began holding a serious grudge against her."
+  },
+  {
+    title: "Charlotte's Real Interest",
+    icon: "📰",
+    content: "Charlotte wasn't at the manor just for a story about a missing necklace. She had already been looking into the Blackwood family's business secrets."
+  },
+  {
+    title: "Evelyn Heard Something",
+    icon: "🕯️",
+    content: "Evelyn heard two people talking near the gallery on the night of the theft. She was too scared to tell anyone because she didn't want to become a suspect."
+  },
+  {
+    title: "Oliver's Financial Trouble",
+    icon: "⌛",
+    content: "Oliver's company is close to falling apart. Eleanor was one of the few people who could have helped him, but she rejected his business proposal."
+  },
+  {
+    title: "The Private Meetings",
+    icon: "🔍",
+    content: "Theodore and Sebastian have been meeting secretly for weeks, even before the necklace disappeared. They always made sure nobody knew what they were discussing."
+  }
+];
+
+function saveProgress() {
+  localStorage.setItem(POINTS_KEY, points);
+  localStorage.setItem(CLUES_KEY, JSON.stringify(unlockedClues));
+}
+
+function updateDisplay() {
+  document.getElementById("points").textContent = points;
+  document.getElementById("clueCount").textContent = unlockedClues.length;
+  renderClues();
+}
+
+function renderClues() {
+  const grid = document.getElementById("clueGrid");
+  grid.innerHTML = "";
+
+  clues.forEach((clue, index) => {
+    const unlocked = unlockedClues.includes(index);
+
+    const card = document.createElement("button");
+    card.className = "clue-card " + (unlocked ? "unlocked" : "locked");
+
+    card.innerHTML = `
+      <span class="number">0${index + 1}</span>
+      <span class="clue-icon">${unlocked ? clue.icon : "🔒"}</span>
+      <h3>${clue.title}</h3>
+      <div class="clue-status">
+        ${unlocked ? "✓ UNLOCKED · VIEW CLUE" : "🔒 LOCKED · 10 POINTS"}
+      </div>
+    `;
+
+    card.addEventListener("click", () => openClue(index));
+    grid.appendChild(card);
+  });
+}
+
+function openClue(index) {
+  if (unlockedClues.includes(index)) {
+    revealClue(index);
+    return;
+  }
+
+  if (points < 10) {
+    alert("You need 10 Investigation Points to unlock this clue. Ask more questions!");
+    return;
+  }
+
+  const confirmUnlock = confirm(
+    "Unlock " + clues[index].title + " for 10 Investigation Points?"
+  );
+
+  if (!confirmUnlock) return;
+
+  points -= 10;
+  unlockedClues.push(index);
+
+  saveProgress();
+  updateDisplay();
+  revealClue(index);
+}
+
+function revealClue(index) {
+  document.getElementById("paperTitle").textContent = clues[index].title;
+  document.getElementById("paperContent").textContent = clues[index].content;
+  document.getElementById("clueModal").classList.add("show");
+}
+
+function closeClue() {
+  document.getElementById("clueModal").classList.remove("show");
+}
+
+/* SHARED QUESTION POINT SYSTEM */
+
+function awardQuestion(questionId) {
+  let asked = JSON.parse(localStorage.getItem(QUESTIONS_KEY) || "[]");
+
+  if (asked.includes(questionId)) {
+    return false;
+  }
+
+  asked.push(questionId);
+  localStorage.setItem(QUESTIONS_KEY, JSON.stringify(asked));
+
+  points += 2;
+  saveProgress();
+  updateDisplay();
+
+  return true;
+}
+
+window.awardQuestion = awardQuestion;
+
+/* FINAL ACCUSATION */
+
+const finalTruth =
+  "The necklace theft was planned by Theodore Blackwood and Sebastian Reed. " +
+  "Theodore wanted control over the family property and company. He promised " +
+  "Sebastian 50% ownership of the family company in exchange for revealing " +
+  "the Blackwood family's hidden secret. Sebastian knew that a tiny, valuable " +
+  "chip was hidden inside Eleanor's necklace. The chip contained important " +
+  "information about the family, and Sebastian was the only person who knew " +
+  "it was there. Theodore was involved in the plan, but Sebastian was the one " +
+  "who actually stole the necklace to get the chip. Together, they thought " +
+  "they could get what they wanted without anyone discovering their secret.";
+
+function makeAccusation(suspect) {
+  const previousChoice = localStorage.getItem(ACCUSATION_KEY);
+
+  if (previousChoice) {
+    showAccusationResult(previousChoice);
+    return;
+  }
+
+  const names = {
+    isabella: "Isabella Rose",
+    charlotte: "Charlotte Hayes",
+    evelyn: "Evelyn Clarke",
+    theodore: "Theodore Blackwood",
+    oliver: "Oliver Bennett",
+    sebastian: "Sebastian Reed"
+  };
+
+  const confirmed = confirm(
+    "Are you sure you want to accuse " + names[suspect] +
+    "? You can only make one final accusation."
+  );
+
+  if (!confirmed) return;
+
+  localStorage.setItem(ACCUSATION_KEY, suspect);
+  showAccusationResult(suspect);
+}
+
+function showAccusationResult(suspect) {
+  const result = document.getElementById("accusationResult");
+  const emoji = document.getElementById("resultEmoji");
+  const title = document.getElementById("resultTitle");
+  const message = document.getElementById("resultMessage");
+  const truth = document.getElementById("finalTruth");
+
+  if (suspect === "sebastian") {
+    emoji.textContent = "🎉";
+    title.textContent = "CASE SOLVED! YOU WIN!";
+    message.textContent =
+      "Excellent work, detective! You identified Sebastian Reed as the person " +
+      "who actually stole Eleanor's necklace. Your investigation led you to the truth!";
+  }
+
+  else if (suspect === "theodore") {
+    emoji.textContent = "🧐";
+    title.textContent = "50% RIGHT!";
+    message.textContent =
+      "You were close! Theodore was involved in the secret plan and wanted " +
+      "control of the family company. But he wasn't the one who physically " +
+      "stole the necklace. Sebastian carried out the theft. You discovered " +
+      "part of the truth, but the actual thief escaped your accusation.";
+  }
+
+  else {
+    emoji.textContent = "😢";
+    title.textContent = "CASE FAILED!";
+    message.textContent =
+      "Unfortunately, that isn't the right culprit. This suspect had reasons " +
+      "to look suspicious, but they didn't steal Eleanor's necklace. " +
+      "The real story was hidden behind Theodore and Sebastian's secret agreement.";
+  }
+
+  truth.textContent = finalTruth;
+  result.classList.add("show");
+
+  document.querySelectorAll(".accusation-button").forEach(button => {
+    button.disabled = true;
+  });
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetAccusation() {
+  const confirmed = confirm(
+    "Do you want to reset your final accusation and try again?"
+  );
+
+  if (!confirmed) return;
+
+  localStorage.removeItem(ACCUSATION_KEY);
+
+  document.getElementById("accusationResult").classList.remove("show");
+
+  document.querySelectorAll(".accusation-button").forEach(button => {
+    button.disabled = false;
+  });
+}
+
+/* RESTORE SAVED ACCUSATION WHEN RETURNING TO THE PAGE */
+
+const savedAccusation = localStorage.getItem(ACCUSATION_KEY);
+
+if (savedAccusation) {
+  showAccusationResult(savedAccusation);
+}
+
+document.getElementById("clueModal").addEventListener("click", function(e) {
+  if (e.target === this) closeClue();
+});
+
+updateDisplay();
+</script>
+
+</body>
+</html>
+

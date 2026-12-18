@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Detective Archives</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #171411;
+      --dark: #211b17;
+      --brown: #30251e;
+      --burgundy: #603b38;
+      --gold: #c2a77e;
+      --gold-light: #e0cba5;
+      --paper: #e8ddc8;
+      --muted: #a99b85;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(96, 59, 56, 0.17), transparent 55%),
+        var(--black);
+      color: var(--paper);
+      font-family: "Lato", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+    }
+
+    .topbar {
+      width: 100%;
+      padding: 23px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(194, 167, 126, 0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+    }
+
+    .topbar-right {
+      font-family: "Special Elite", cursive;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+
+    .hero {
+      min-height: 360px;
+      padding: 90px 20px 70px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-family: "Special Elite", cursive;
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(48px, 8vw, 82px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 590px;
+      color: #b9ad9a;
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .stamp {
+      margin-top: 30px;
+      padding: 9px 18px;
+      border: 1px solid rgba(194, 167, 126, 0.55);
+      color: var(--gold);
+      font-family: "Special Elite", cursive;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transform: rotate(-2deg);
+    }
+
+    .archive {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 55px 28px 100px;
+    }
+
+    .archive-heading {
+      text-align: center;
+      margin-bottom: 65px;
+    }
+
+    .archive-heading .eyebrow {
+      margin-bottom: 12px;
+      font-size: 10px;
+    }
+
+    .archive-heading h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 43px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .archive-heading p {
+      color: var(--muted);
+      font-family: "Special Elite", cursive;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* THE BOARD */
+
+    .case-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: 365px 365px;
+      column-gap: 20px;
+      row-gap: 95px;
+      align-items: start;
+      isolation: isolate;
+    }
+
+    .connections {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .connections path {
+      fill: none;
+      stroke: rgba(194, 167, 126, 0.42);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 7;
+    }
+
+    .connections circle {
+      fill: var(--gold);
+      opacity: 0.8;
+    }
+
+    /* CARD PLACEMENT */
+
+    .case-1 {
+      grid-column: 1 / span 3;
+      grid-row: 1;
+      width: 91%;
+      height: 355px;
+      justify-self: center;
+      margin-top: 4px;
+      transform: rotate(-2deg);
+    }
+
+    .case-2 {
+      grid-column: 4 / span 3;
+      grid-row: 1;
+      width: 90%;
+      height: 365px;
+      justify-self: center;
+      margin-top: 13px;
+      transform: rotate(2deg);
+    }
+
+    .case-3 {
+      grid-column: 1 / span 2;
+      grid-row: 2;
+      width: 95%;
+      height: 350px;
+      justify-self: center;
+      transform: rotate(-2deg);
+    }
+
+    .case-4 {
+      grid-column: 3 / span 2;
+      grid-row: 2;
+      width: 94%;
+      height: 365px;
+      justify-self: center;
+      margin-top: 12px;
+      transform: rotate(1.5deg);
+    }
+
+    .case-5 {
+      grid-column: 5 / span 2;
+      grid-row: 2;
+      width: 95%;
+      height: 355px;
+      justify-self: center;
+      transform: rotate(-1.5deg);
+    }
+
+    /* CARD DESIGN */
+
+    .case-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 11px;
+      background: #ded1b9;
+      color: #292019;
+      border: 1px solid rgba(194, 167, 126, 0.65);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .case-card:hover {
+      z-index: 5;
+      transform: rotate(0deg) translateY(-9px) scale(1.025);
+      box-shadow:
+        0 0 22px rgba(194, 167, 126, 0.22),
+        0 22px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .case-card:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 5px;
+    }
+
+    .pin {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f2d9a7, #92734b 70%);
+      border: 2px solid #6e5638;
+      box-shadow: 0 3px 5px #100d0a;
+      z-index: 2;
+    }
+
+    .case-image {
+      width: 100%;
+      height: 165px;
+      flex-shrink: 0;
+      object-fit: cover;
+      filter: sepia(25%) brightness(0.78) contrast(1.08);
+      display: block;
+    }
+
+    .case-info {
+      padding: 13px 7px 5px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .case-number {
+      font-family: "Special Elite", cursive;
+      font-size: 9px;
+      color: #765c3c;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    .case-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 7px;
+    }
+
+    .case-description {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #514438;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .case-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(70, 52, 35, 0.25);
+      padding-top: 8px;
+      margin-top: auto;
+    }
+
+    .case-category {
+      font-family: "Special Elite", cursive;
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: #765c3c;
+    }
+
+    .open-case {
+      font-family: "Special Elite", cursive;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #603b38;
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid rgba(194, 167, 126, 0.2);
+      padding: 27px 15px;
+      text-align: center;
+      color: #8e806c;
+      font-family: "Special Elite", cursive;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 760px) {
+      .archive {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .case-board {
+        grid-template-rows: 350px 350px;
+        column-gap: 12px;
+        row-gap: 75px;
+      }
+
+      .case-1, .case-2 {
+        width: 96%;
+        height: 350px;
+      }
+
+      .case-3, .case-4, .case-5 {
+        width: 97%;
+        height: 350px;
+      }
+
+      .case-image {
+        height: 145px;
+      }
+
+      .case-title {
+        font-size: 22px;
+      }
+
+      .case-description {
+        font-size: 10px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 540px) {
+      .topbar {
+        padding: 18px 5%;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .topbar-right {
+        font-size: 8px;
+      }
+
+      .hero {
+        padding: 75px 22px 55px;
+        min-height: 330px;
+      }
+
+      .hero h1 {
+        font-size: 53px;
+      }
+
+      .hero p {
+        font-size: 12px;
+      }
+
+      .archive {
+        padding: 45px 20px 70px;
+      }
+
+      .archive-heading {
+        margin-bottom: 45px;
+      }
+
+      .archive-heading h2 {
+        font-size: 36px;
+      }
+
+      .case-board {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 55px;
+      }
+
+      .connections {
+        display: none;
+      }
+
+      .case-card,
+      .case-1,
+      .case-2,
+      .case-3,
+      .case-4,
+      .case-5 {
+        width: min(92%, 350px);
+        height: 355px;
+        margin: 0;
+      }
+
+      .case-1 { transform: rotate(-1.5deg); }
+      .case-2 { transform: rotate(1.5deg); }
+      .case-3 { transform: rotate(-1deg); }
+      .case-4 { transform: rotate(1.5deg); }
+      .case-5 { transform: rotate(-1.5deg); }
+
+      .case-image {
+        height: 165px;
+      }
+
+      .case-title {
+        font-size: 25px;
+      }
+
+      .case-description {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">THE DETECTIVE ARCHIVES</div>
+    <div class="topbar-right">PRIVATE INVESTIGATION DEPARTMENT</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">PRIVATE INVESTIGATION DEPARTMENT</div>
+
+    <h1>Every mystery<br>has a <span>secret.</span></h1>
+
+    <p>
+      Five mysterious cases. Countless hidden clues. One detective.
+      The truth is waiting somewhere between the evidence and the lies.
+    </p>
+
+    <div class="stamp">CLASSIFIED — AUTHORIZED ACCESS ONLY</div>
+  </section>
+
+  <main class="archive">
+    <div class="archive-heading">
+      <div class="eyebrow">THE FILES ARE WAITING</div>
+      <h2>The Case Archive</h2>
+      <p>SELECT A CASE TO BEGIN YOUR INVESTIGATION</p>
+    </div>
+
+    <section class="case-board">
+
+      <svg class="connections" viewBox="0 0 1000 850" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M250 170 C350 100 650 100 750 170"/>
+        <path d="M250 170 C160 300 150 400 165 560"/>
+        <path d="M750 170 C850 300 850 400 835 560"/>
+        <path d="M165 560 C350 480 650 480 500 560"/>
+        <path d="M500 560 C650 480 800 480 835 560"/>
+
+        <circle cx="250" cy="170" r="5"/>
+        <circle cx="750" cy="170" r="5"/>
+        <circle cx="165" cy="560" r="5"/>
+        <circle cx="500" cy="560" r="5"/>
+        <circle cx="835" cy="560" r="5"/>
+      </svg>
+
+      <!-- CASE 1: THE MISSING NECKLACE -->
+
+      <a href="necklace.html" class="case-card case-1">
+        <span class="pin"></span>
+
+        <img class="case-image"
+          src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85"
+          alt="Antique jewellery and mysterious objects">
+
+        <div class="case-info">
+          <div class="case-number">CASE FILE NO. 001</div>
+          <h3 class="case-title">The Missing Necklace</h3>
+          <p class="case-description">
+            A priceless necklace disappears during a private gathering.
+            Six guests. Six different stories. One of them is lying.
+          </p>
+          <div class="case-bottom">
+            <span class="case-category">THEFT / ALIBIS</span>
+            <span class="open-case">OPEN CASE ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CASE 2: THE SECRET OF ROOM 309 -->
+
+      <a href="secretroom.html" class="case-card case-2">
+        <span class="pin"></span>
+
+        <img class="case-image"
+          src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800&q=85"
+          alt="Old mysterious building corridor">
+
+        <div class="case-info">
+          <div class="case-number">CASE FILE NO. 002</div>
+          <h3 class="case-title">The Secret of Room 309</h3>
+          <p class="case-description">
+            A guest vanishes from a locked hotel room. No one entered.
+            No one left. Can you reconstruct the impossible timeline?
+          </p>
+          <div class="case-bottom">
+            <span class="case-category">LOCKED ROOM</span>
+            <span class="open-case">OPEN CASE ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CASE 3: THE MIDNIGHT CALLER -->
+
+      <a href="midnightcaller.html" class="case-card case-3">
+        <span class="pin"></span>
+
+        <img class="case-image"
+          src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85"
+          alt="Old telephone in a dim room">
+
+        <div class="case-info">
+          <div class="case-number">CASE FILE NO. 003</div>
+          <h3 class="case-title">The Midnight Caller</h3>
+          <p class="case-description">
+            Anonymous messages arrive every night. Each reveals a secret
+            someone desperately wants buried.
+          </p>
+          <div class="case-bottom">
+            <span class="case-category">MYSTERY / SECRETS</span>
+            <span class="open-case">OPEN CASE ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CASE 4: THE VANISHING PORTRAIT -->
+
+      <a href="portrait.html" class="case-card case-4">
+        <span class="pin"></span>
+
+        <img class="case-image"
+          src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=800&q=85"
+          alt="An old framed painting in a gallery">
+
+        <div class="case-info">
+          <div class="case-number">CASE FILE NO. 004</div>
+          <h3 class="case-title">The Vanishing Portrait</h3>
+          <p class="case-description">
+            A portrait disappears from an abandoned mansion.
+            The strangest part? Everyone remembers seeing it yesterday.
+          </p>
+          <div class="case-bottom">
+            <span class="case-category">SUPERNATURAL</span>
+            <span class="open-case">OPEN CASE ↗</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CASE 5: THE LAST INVITATION -->
+
+      <a href="invitation.html" class="case-card case-5">
+        <span class="pin"></span>
+
+        <img class="case-image"
+          src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=85"
+          alt="Old handwritten notes and documents">
+
+        <div class="case-info">
+          <div class="case-number">CASE FILE NO. 005</div>
+          <h3 class="case-title">The Last Invitation</h3>
+          <p class="case-description">
+            Seven strangers receive the same mysterious invitation.
+            A hidden message connects them all.
+          </p>
+          <div class="case-bottom">
+            <span class="case-category">CONSPIRACY</span>
+            <span class="open-case">OPEN CASE ↗</span>
+          </div>
+        </div>
+      </a>
+
+    </section>
+  </main>
+
+  <footer>
+    EST. 1924 · THE DETECTIVE ARCHIVES · ALL CASES CLASSIFIED
+
+    <div style="margin-top: 14px; letter-spacing: 1px; line-height: 1.8; font-size: 11px;">
+      Made with a little love by bloomorae ♡<br>
+      Created by Pari ♡<br>
+      © 2026 Bloomnote
+    </div>
+  </footer>
+
+</body>
+</html>
